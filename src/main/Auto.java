@@ -32,9 +32,6 @@ public class Auto {
 
     @Override
     public String toString() {
-        return rsz + " "
-                + idoMasodperc + "mp "
-                + osszegEuro + "€ "
-                + fizetesiMod;
+        return rsz + " " + idoMasodperc + "mp "+ osszegEuro + "€ "+ fizetesiMod;
     }
 }

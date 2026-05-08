@@ -9,10 +9,12 @@ import java.util.List;
 public class Fuvarok {
 
     private static List<Auto> autok = new ArrayList<>();
+    
     public static void main(String[] args) throws IOException {
         Path path = Path.of("fuvarok.csv");
+        
         List<String> sorok = Files.readAllLines(path);
-        sorok.remove(0);
+        
         for (String sor : sorok) {
             String[] s = sor.split(";");
             String rsz = s[0];
