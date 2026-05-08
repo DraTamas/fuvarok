@@ -4,5 +4,6 @@ public enum FizetesiMod {
     KARTYA,
     KESZPENZ,
     UTALAS,
-    CSEKK
+    CSEKK,
+    NINCS
 }

@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Fuvarok {
 
-    private static List<Auto> autok = new ArrayList<>();
+    private static List<Fuvar> autok = new ArrayList<>();
     
     public static void main(String[] args) throws IOException {
         Path path = Path.of("fuvarok.csv");
@@ -21,19 +21,41 @@ public class Fuvarok {
             int idoMasodperc = Integer.parseInt(s[1]);
             double osszegEuro = Double.parseDouble(s[2]);
             FizetesiMod fizetesiMod = FizetesiMod.valueOf(s[3].toUpperCase());
-            Auto auto = new Auto(rsz, idoMasodperc, osszegEuro, fizetesiMod);
+            Fuvar auto = new Fuvar(rsz, idoMasodperc, osszegEuro, fizetesiMod);
             autok.add(auto);
         }
         feladatok();
     }
 
     private static void feladatok() {
-        final int N = autok.size();
-        int i = 0;
-        while (i < N && autok.get(i).getOsszegEuro() > 50) {
-            i++;
-        }
-        String valasz = i >= N ? "igen" : "nem";
-        System.out.println("Minden fuvar ára nagyobb mint 50€: " + valasz);
+
+    double osszeg = 0;
+
+    for (Fuvar auto : autok) {
+        osszeg += auto.getOsszegEuro();
     }
+
+    System.out.println("Összes fuvar értéke: " + osszeg + " €");
+
+    Fuvar maxAuto = autok.get(0);
+
+    for (Fuvar auto : autok) {
+        if (auto.getOsszegEuro() > maxAuto.getOsszegEuro()) {
+            maxAuto = auto;
+        }
+    }
+    System.out.println("Legdrágább fuvar rendszáma: " + maxAuto.getRsz());
+    
+    
+    Fuvar minAuto = autok.get(0);
+    
+    for(Fuvar auto : autok) {
+    if (auto.getOsszegEuro() < minAuto.getOsszegEuro()) {
+        minAuto = auto;
+        }
+    }
+    double forint = minAuto.getOsszegEuro() * 356;
+   
+   System.out.println("Legolcsóbb fuvar: " + forint + " Ft");
+    }      
 }

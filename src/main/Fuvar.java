@@ -1,13 +1,13 @@
 package main;
 
-public class Auto {
+public class Fuvar {
 
     private String rsz;
     private int idoMasodperc;
     private double osszegEuro;
     private FizetesiMod fizetesiMod;
 
-    public Auto(String rsz, int idoMasodperc, double osszegEuro, FizetesiMod fizetesiMod) {
+    public Fuvar(String rsz, int idoMasodperc, double osszegEuro, FizetesiMod fizetesiMod) {
         this.rsz = rsz;
         this.idoMasodperc = idoMasodperc;
         this.osszegEuro = osszegEuro;
