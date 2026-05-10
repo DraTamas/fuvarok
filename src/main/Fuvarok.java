@@ -9,22 +9,36 @@ import java.util.List;
 public class Fuvarok {
 
     private static List<Fuvar> autok = new ArrayList<>();
+<<<<<<< HEAD
 
     public static void main(String[] args) throws IOException {
 
         Path path = Path.of("fuvarok.csv");
         List<String> sorok = Files.readAllLines(path);
+=======
+    
+    public static void main(String[] args) throws IOException {
+        Path path = Path.of("fuvarok.csv");
+        
+        List<String> sorok = Files.readAllLines(path);
+        
+>>>>>>> 21b35f16af7f16a7e5e637a21c9bf6624f5f89b8
         for (String sor : sorok) {
             String[] s = sor.split(";");
             String rsz = s[0];
             int idoMasodperc = Integer.parseInt(s[1]);
             double osszegEuro = Double.parseDouble(s[2]);
             FizetesiMod fizetesiMod = FizetesiMod.valueOf(s[3].toUpperCase());
+<<<<<<< HEAD
             Fuvar auto = new Fuvar(rsz,idoMasodperc,osszegEuro,fizetesiMod);
+=======
+            Fuvar auto = new Fuvar(rsz, idoMasodperc, osszegEuro, fizetesiMod);
+>>>>>>> 21b35f16af7f16a7e5e637a21c9bf6624f5f89b8
             autok.add(auto);
         }
         feladatok();
     }
+<<<<<<< HEAD
     private static void feladatok() {
         double osszeg = 0;
 
@@ -117,4 +131,38 @@ public class Fuvarok {
         System.out.println("Hány féle fizetési mód van: " + FmDb);        
             }
     
+=======
+
+    private static void feladatok() {
+
+    double osszeg = 0;
+
+    for (Fuvar auto : autok) {
+        osszeg += auto.getOsszegEuro();
+    }
+
+    System.out.println("Összes fuvar értéke: " + osszeg + " €");
+
+    Fuvar maxAuto = autok.get(0);
+
+    for (Fuvar auto : autok) {
+        if (auto.getOsszegEuro() > maxAuto.getOsszegEuro()) {
+            maxAuto = auto;
+        }
+    }
+    System.out.println("Legdrágább fuvar rendszáma: " + maxAuto.getRsz());
+    
+    
+    Fuvar minAuto = autok.get(0);
+    
+    for(Fuvar auto : autok) {
+    if (auto.getOsszegEuro() < minAuto.getOsszegEuro()) {
+        minAuto = auto;
+        }
+    }
+    double forint = minAuto.getOsszegEuro() * 356;
+   
+   System.out.println("Legolcsóbb fuvar: " + forint + " Ft");
+    }      
+>>>>>>> 21b35f16af7f16a7e5e637a21c9bf6624f5f89b8
 }
